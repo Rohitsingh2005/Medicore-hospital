@@ -4,13 +4,13 @@ import Topbar from "../components/layout/Topbar";
 
 import "./AdminLayout.css";
 
-const AdminLayout = () => {
+const AdminLayout = ({children}) => {
     return (
         <div className="admin-layout">
             <Sidebar />
             <div className="main-section">
                 <Topbar />
-                <main className="main-section">
+                <main className="page-content">
                     {children}
                 </main>
             </div>

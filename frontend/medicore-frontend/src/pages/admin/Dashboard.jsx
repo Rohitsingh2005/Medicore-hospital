@@ -1,50 +1,54 @@
-import { Users, CalendarDays, Stethoscope, DollarSign } from "lucide-react";
+import {
+  Users,
+  CalendarDays,
+  Stethoscope,
+  IndianRupee
+} from "lucide-react";
 
-const Dashboard = () => {
-    const statistics = [
-        {
-            title: "Total Patients",
-            value: "1,250",
-            icon: Users
-        },
-        {
-            title: "Appointments",
-            value: "86",
-            icon: CalendarDays
-        },
-        {
-            title: "Total Doctors",
-            value: "48",
-            icon: Stethoscope
-        },
-        {
-            title: "Revenue",
-            value: "$2,45,000",
-            icon: DollarSign
-        },
-    ]
-    return (
-        <div>
-            <div className="page-heading">
-                <h1>Dashboard</h1>
-                <p>Welcome back! Here`s your hospital overview</p>
+import dashboardData from "../../data/dashboardData.json";
+import "./Dashboard.css";
+
+const iconMap = {
+  users: Users,
+  calendar: CalendarDays,
+  stethoscope: Stethoscope,
+  revenue: IndianRupee
+};
+
+function Dashboard() {
+  const statistics = dashboardData.statistics;
+
+  return (
+    <div className="dashboard">
+      <div className="page-heading">
+        <h1>Admin Dashboard</h1>
+        <p>Welcome to MediCore Hospital Management System</p>
+      </div>
+
+      <div className="stats-grid">
+        {statistics.map((item) => {
+          const Icon = iconMap[item.icon];
+
+          return (
+            <div className="stat-card" key={item.id}>
+              <div className="stat-card__icon">
+                {Icon && <Icon size={24} />}
+              </div>
+
+              <h3>{item.title}</h3>
+              <h2>
+                {item.icon === "revenue"
+                  ? `₹${item.value.toLocaleString("en-IN")}`
+                  : item.value.toLocaleString("en-IN")}
+              </h2>
+
+              <p>{item.change} from last month</p>
             </div>
-            <div className="stats-grid">
-                {statistics.map((item, index) => {
-                    const Icon = item.icon;
-                    return (
-                        <div className="stat-card" key={index}>
-                            <div>
-                                <p>{item.title}</p>
-                                <h2>{item.value}</h2>
-                            </div>
-                            <Icon size={28} />
-                        </div>
-                    );
-                })}
-            </div>
-        </div>
-    );
+          );
+        })}
+      </div>
+    </div>
+  );
 }
 
 export default Dashboard;

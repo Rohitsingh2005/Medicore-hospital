@@ -1,0 +1,36 @@
+{
+    "statistics": [
+        {
+            "id": 1,
+            "title": "Total Patient",
+            "value": 1250,
+            "icon": "users",
+            "change": "+12.5%",
+            "status": "increase"
+        },
+        {
+            "id": 2,
+            "title": "Appointment",
+            "value": 86,
+            "icon": "calendar",
+            "change": "+8.2%",
+            "status": "increase"
+        },
+        {
+            "id": 3,
+            "title": "Total Doctors",
+            "value": 48,
+            "icon": "stethoscope",
+            "change": "+4.5%",
+            "status": "increase"
+        },
+        {
+            "id": 4,
+            "title": "Total Revenue",
+            "value": 245000,
+            "icon": "revenue",
+            "change": "+10.8%",
+            "status": "increase"
+        }
+    ]
+}

@@ -1,0 +1,9 @@
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-section {
+  flex: 1;
+  min-width: 0;
+}

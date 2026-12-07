@@ -1,0 +1,58 @@
+.topbar {
+  height: 75px;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.topbar-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #64748b;
+}
+
+.topbar-search input {
+  border: none;
+  outline: none;
+  width: 250px;
+}
+
+.topbar-actions,
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.profile h4 {
+  font-size: 13px;
+}
+
+.profile span {
+  font-size: 11px;
+  color: #64748b;
+}
+.notification-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+@media (max-width: 650px) {
+    .topbar {
+    padding: 0 12px;
+  }
+
+    .profile h4,
+  .profile span {
+    display: none;
+  }
+
+  .topbar-search input {
+    width: 120px;
+  }
+}

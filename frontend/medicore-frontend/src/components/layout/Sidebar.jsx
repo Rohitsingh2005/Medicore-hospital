@@ -1,6 +1,8 @@
 import {LayoutDashboard, Users, Stethoscope, CalendarDays, Building2, FileText, Pill,
     FlaskConical, CreditCard, Settings, LogOut
 } from "lucide-react"
+
+import "./Sidebar.css";
 const Sidebar = () => {
     return (
         <aside className="sidebar">

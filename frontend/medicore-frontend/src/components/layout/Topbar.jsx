@@ -1,5 +1,6 @@
 import { Search, Bell, UserCircle } from "lucide-react";
 
+import "./Topbar.css"
 const Topbar = () => {
     return (
         <header className="topbar">

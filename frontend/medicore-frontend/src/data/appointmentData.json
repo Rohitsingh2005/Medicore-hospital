@@ -1,0 +1,7 @@
+{
+    "appointmentOverview": [
+        { "id": 1, "status": "Completed", "value": 48, "color":"#0878fc" },
+        { "id": 1, "status": "Upcoming", "value": 56, "color":"#2563eb" },
+        { "id": 1, "status": "Cancelled", "value": 18, "color":"#f59e0b" }
+    ]
+}

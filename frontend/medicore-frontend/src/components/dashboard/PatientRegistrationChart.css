@@ -1,0 +1,32 @@
+.patient-chart {
+    background-color: var(--color-surface);
+    padding: 24px;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--color-border);
+    margin-top: 1rem;
+}
+
+.patient-chart__header {
+    margin-bottom: 24px;
+
+}
+
+.patient-chart__header__content {
+    margin-bottom: 1rem;
+}
+
+.patient-chart__header h2 {
+    font-size: 18px;
+    color: var(--color-text);
+    margin-bottom: 6px;
+}
+
+.patient-chart__header p {
+    font-size: 13px;
+    color: var(--color-muted);
+}
+
+.patient-chart__content {
+    width: 100%;
+    min-height: 300px;
+}

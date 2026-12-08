@@ -1,0 +1,27 @@
+.appointment-overview {
+    background-color: var(--color-surface);
+    padding: 24px;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--color-border);
+    margin-top: 1rem;
+}
+
+.appointment-overview__header {
+    margin-bottom: 24px;
+}
+
+.appointment-overview__header h2 {
+    font-size: 18px;
+    color: var(--color-text);
+    margin-bottom: 6px;
+}
+
+.appointment-overview__header p {
+    font-size: 13px;
+    color: var(--color-muted);
+}
+
+.appointment-overview__charts {
+    width: 100%;
+    min-height: 300px;
+}

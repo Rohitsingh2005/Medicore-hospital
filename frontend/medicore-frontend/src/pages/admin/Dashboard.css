@@ -48,6 +48,12 @@
   color: #087f8c;
 }
 
+.dashboard__charts {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  gap: 0.5rem;
+}
+
 @media (max-width: 1000px) {
   .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -1,0 +1,10 @@
+{
+    "patientRegistrations":[
+        { "month":"july", "patient":85 },
+        { "month":"August", "patient":110 },
+        { "month":"September", "patient":95 },
+        { "month":"Octorber", "patient":125 },
+        { "month":"November", "patient":150 },
+        { "month":"December", "patient":210 }
+    ]
+}

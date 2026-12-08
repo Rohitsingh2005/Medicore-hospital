@@ -1,0 +1,54 @@
+{
+    "recentAppointments": [
+        {
+            "id": 1,
+            "patientName": "Yogesh Sharma",
+            "patientID": "PAT-1001",
+            "doctorName": "Dr. Rohit Singh",
+            "department": "Cardiology",
+            "date": "2026-12-07",
+            "time": "10:30 AM",
+            "status": "Completed"
+        },
+        {
+            "id": 2,
+            "patientName": "Sumit Kumar",
+            "patientID": "PAT-1002",
+            "doctorName": "Dr. Satyam Shukla",
+            "department": "Orthopedics",
+            "date": "2026-12-09",
+            "time": "01:30 PM",
+            "status": "Upcoming"
+        },
+        {
+            "id": 3,
+            "patientName": "Aman Singh",
+            "patientID": "PAT-1003",
+            "doctorName": "Dr. Vishal Gautam",
+            "department": "Neurology",
+            "date": "2026-12-06",
+            "time": "10:30 AM",
+            "status": "Cancelled"
+        },
+        {
+            "id": 4,
+            "patientName": "Ankit Kumar",
+            "patientID": "PAT-1004",
+            "doctorName": "Dr. Faiza Rashid",
+            "department": "Cardiology",
+            "date": "2026-12-09",
+            "time": "10:30 AM",
+            "status": "Upcoming"
+        },
+        {
+            "id": 5,
+            "patientName": "Arun gupta",
+            "patientID": "PAT-1005",
+            "doctorName": "Dr. Divya Gupta",
+            "department": "Neurology",
+            "date": "2026-12-09",
+            "time": "11:30 AM",
+            "status": "Completed"
+        }
+    ]
+}

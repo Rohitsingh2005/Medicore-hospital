@@ -9,6 +9,7 @@ import dashboardData from "../../data/dashboardData.json";
 import "./Dashboard.css";
 import PatienRegistrationChart from "../../components/dashboard/PatientRegistrationChart";
 import AppointmentOverview from "../../components/dashboard/AppointmentOverview";
+import RecentAppointments from "../../components/dashboard/RecentAppointments";
 
 const iconMap = {
   users: Users,
@@ -50,9 +51,10 @@ function Dashboard() {
         })}
       </div>
       <div className="dashboard__charts">
-      <AppointmentOverview />
-      <PatienRegistrationChart />
+        <AppointmentOverview />
+        <PatienRegistrationChart />
       </div>
+      <RecentAppointments />
     </div>
   );
 }

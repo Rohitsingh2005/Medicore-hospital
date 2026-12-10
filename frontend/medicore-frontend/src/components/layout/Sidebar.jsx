@@ -7,8 +7,9 @@ const Sidebar = () => {
     return (
         <aside className="sidebar">
             <div className="sidebar-brand">
-                <h2>Medicore</h2>
-                <span>Hospital management</span>
+                <img src="/src/assets/medicore-logo.png" alt="medicore-logo" className="sidebar-logo"/>
+                {/* <h2>Medicore</h2>
+                <span>Hospital management</span> */}
             </div>
             <nav className="sidebar-menu">
                 <p className="menu-heading">MAIN MENU</p>

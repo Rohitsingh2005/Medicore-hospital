@@ -1,0 +1,40 @@
+{
+    "departments":
+    [
+        {
+            "id":1,
+            "name": "Cardiology",
+            "doctors": 8,
+            "patients": 145,
+            "appointments": 32
+        },
+        {
+            "id":2,
+            "name": "Neurology",
+            "doctors": 6,
+            "patients": 125,
+            "appointments": 23
+        },
+        {
+            "id":3,
+            "name": "Orthopedics",
+            "doctors": 7,
+            "patients": 110,
+            "appointments": 28
+        },
+        {
+            "id":1,
+            "name": "Pediatrics",
+            "doctors": 9,
+            "patients": 98,
+            "appointments": 19
+        },
+        {
+            "id":5,
+            "name": "Dermatology",
+            "doctors": 4,
+            "patients": 80,
+            "appointments": 18
+        }
+    ]
+}

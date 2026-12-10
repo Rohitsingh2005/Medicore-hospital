@@ -50,8 +50,17 @@ const RecentAppointments = () => {
                                 </td>
                                 <td>{item.doctorName}</td>
                                 <td>{item.department}</td>
-                                <td>{item.date} {item.time}</td>
-                                <td>{item.status}</td>
+                                <td>
+                                    <div className="appointment-deatetime">
+                                        <span>{item.date}</span>
+                                         <span>{item.time}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span className={`appointment-status appointment-status--${getStatus(item.status)}`}>   
+                                         {item.status}
+                                    </span>
+                                </td>
                             </tr>
                         ))}
                     </tbody>

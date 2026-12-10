@@ -3,11 +3,12 @@
     padding: 24px;
     border-radius: var(--border-radius);
     border: 1px solid var(--color-border);
-    margin-top: 1rem;
+    margin-top: 24px;
+    width: 100%;
 }
 
 .recent-appointments__header {
-    margin-bottom: 24px;
+    margin-bottom: 22px;
 }
 
 .recent-appointments__header h2 {
@@ -19,4 +20,70 @@
 .recent-appointments__header p {
     font-size: 13px;
     color: var(--color-muted);
+}
+
+.recent-appointments__table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.recent-appointments__table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.recent-appointments__table th {
+    text-align: left;
+    padding: 14px 12px;
+    background-color: var(--color-background);
+    color: var(--color-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.recent-appointments__table td {
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 13px;
+    color: var(--color-text)
+}
+
+.patient-info,
+.recent-appointment-datetime {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.patient-info strong {
+    font-weight: 600;
+}
+
+.patient-info span,
+.recent-appointment-datetime span:last-child {
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.appointment-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.appointment-status--completed {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.appointment-status--upcoming {
+    color: #1d4ed8;
+    background: #dbeafe;
+}
+
+.appointment-status--cancelled {
+    color: #b45309;
+    background: #fef3c7;
 }

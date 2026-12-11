@@ -1,0 +1,55 @@
+{
+    "doctors":
+    [
+        {
+            "id": 1,
+            "name":"Dr Rohit Singh",
+            "email":"rohit@medicore.com",
+            "phone": "7854545434",
+            "department":"Cardiology",
+            "qualification":"MBBS, MD",
+            "experience":8,
+            "status": "Available"
+        },
+        {
+            "id": 2,
+            "name":"Dr Faiza Rashid",
+            "email":"faiza@medicore.com",
+            "phone": "7646454453",
+            "department":"Neorology",
+            "qualification":"MBBS, DM",
+            "experience":9,
+            "status": "Available"
+        },
+        {
+            "id": 3,
+            "name":"Dr Neha Gupta",
+            "email":"neha@medicore.com",
+            "phone": "6468975687",
+            "department":"Orthopedics",
+            "qualification":"MBBS, MS",
+            "experience":5,
+            "status": "On Leave"
+        },
+        {
+            "id": 4,
+            "name":"Dr Aman gupta",
+            "email":"aman@medicore.com",
+            "phone": "546767789",
+            "department":"Pediatrics",
+            "qualification":"MBBS, MD",
+            "experience": 5,
+            "status": "Available"
+        },
+        {
+            "id": 5,
+            "name":"Dr Priya Singh",
+            "email":"priya@medicore.com",
+            "phone": "98890768",
+            "department":"Dermatolgy",
+            "qualification":"MBBS, MD",
+            "experience":7,
+            "status": "Unavailable"
+        }
+    ]
+}

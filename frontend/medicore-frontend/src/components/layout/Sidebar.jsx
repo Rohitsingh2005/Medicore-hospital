@@ -3,28 +3,27 @@ import {LayoutDashboard, Users, Stethoscope, CalendarDays, Building2, FileText, 
 } from "lucide-react"
 
 import "./Sidebar.css";
+import { NavLink } from "react-router-dom";
 const Sidebar = () => {
     return (
         <aside className="sidebar">
             <div className="sidebar-brand">
                 <img src="/src/assets/medicore-logo.png" alt="medicore-logo" className="sidebar-logo"/>
-                {/* <h2>Medicore</h2>
-                <span>Hospital management</span> */}
             </div>
             <nav className="sidebar-menu">
                 <p className="menu-heading">MAIN MENU</p>
-                <a href="#" className="menu-item active">
+                <NavLink to="/" end className={({ isActive }) => isActive ? "menu-item active" : "menu-item"}>
                     <LayoutDashboard size={20}/>
                     <span>Dashboard</span>
-                </a>
+                </NavLink>
                 <a href="#" className="menu-item">
                     <Users size={20}/>
                     <span>Patients</span>
                 </a>
-                <a href="#" className="menu-item">
+                <NavLink to="/doctors"className={({ isActive }) => isActive ? "menu-item active" : "menu-item"}>
                     <Stethoscope size={20}/>
                     <span>Doctors</span>
-                </a>
+                </NavLink>
                 <a href="#" className="menu-item">
                     <CalendarDays size={20}/>
                     <span>Appointments</span>

@@ -1,11 +1,16 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Search, Plus, Eye, Pencil, Trash2, Target } from "lucide-react";
 import DoctorsData from "../../data/DoctorsData.json";
 import "./Doctors.css";
 import AddDoctorForm from "../../components/doctors/AddDoctorForm";
+import UpdateDoctorInfo from "../../components/doctors/UpdateDoctorInfo";
 
 const Doctors = () => {
-    const [doctors, setDoctors] = useState(DoctorsData.doctors);
+    const [doctors, setDoctors] = useState(() => {
+        const savedDoctors = localStorage.getItem("medicore-doctors");
+        return savedDoctors ? JSON.parse(savedDoctors) : DoctorsData.doctors;
+    });
+
     const [isFormOpen, setIsFormOpen] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
     const [departmentFilter, setDepartmentFilter] = useState("All");
@@ -33,6 +38,17 @@ const Doctors = () => {
         ]);
 
         setIsFormOpen(false);
+    }
+
+    const updateDoctor = (doctor) => {
+
+        updateDoctorInfo = {
+            [name]: value
+        }
+        setDoctors((previousDoctors) => [
+            ...previousDoctors,
+
+        ])
     }
 
     return (

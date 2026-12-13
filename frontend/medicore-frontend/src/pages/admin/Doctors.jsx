@@ -2,9 +2,11 @@ import { useState } from "react";
 import { Search, Plus, Eye, Pencil, Trash2, Target } from "lucide-react";
 import DoctorsData from "../../data/DoctorsData.json";
 import "./Doctors.css";
+import AddDoctorForm from "../../components/doctors/AddDoctorForm";
 
 const Doctors = () => {
-    const [doctors] = useState(DoctorsData.doctors);
+    const [doctors, setDoctors] = useState(DoctorsData.doctors);
+    const [isFormOpen, setIsFormOpen] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
     const [departmentFilter, setDepartmentFilter] = useState("All");
     const [statusFilter, setStatusFilter] = useState("All");
@@ -19,6 +21,20 @@ const Doctors = () => {
     return matchesSearch && matchesDepartment && matchesStatus;
     });
 
+    const handleAddDoctor = (newDoctor) => {
+        const doctorWithId = {
+            ...newDoctor,
+            id: Date.now(),
+        };
+
+        setDoctors((previousDoctors) => [
+            ...previousDoctors,
+            doctorWithId,
+        ]);
+
+        setIsFormOpen(false);
+    }
+
     return (
         <div className="doctors-page">
             <div className="doctors-page__header">
@@ -26,7 +42,7 @@ const Doctors = () => {
                     <h1>Doctor Management</h1>
                     <p>Manage hospital doctors and their information</p>
                 </div>
-                <button className="doctors-page__add-button">
+                <button className="doctors-page__add-button" onClick={() => setIsFormOpen(true)}>
                     <Plus size={20}/>
                     Add Doctor
                 </button>
@@ -35,6 +51,11 @@ const Doctors = () => {
                 <h3>Total Doctors</h3>
                 <strong>{doctors.length}</strong>
             </div>
+            {isFormOpen && (
+                <div className="doctor-form__overlay">
+                    <AddDoctorForm onclose={() => setIsFormOpen(false)} onAddDoctor={handleAddDoctor} />
+                </div>
+            )}
             <div className="doctors-page__content">
                 <div className="doctors-page__toolbar">
                     <div className="doctors-page__search">

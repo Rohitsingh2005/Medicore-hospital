@@ -32,6 +32,18 @@
     cursor: pointer;
 }
 
+.doctor-form__overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
 .doctors-page__summary {
     background: var(--color-surface);
     border: 1px solid var(--color-border);

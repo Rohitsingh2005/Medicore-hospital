@@ -1,15 +1,15 @@
 import { useState, useEffect } from "react";
 import "./AddDoctorForm.css";
 
-const AddDoctorForm = ({ onClose, onAddDoctor }) => {
+const AddDoctorForm = ({ onClose, onSaveDoctor, initialDoctor = null }) => {
     const [doctor, setDoctor] = useState({
-        name: "",
-        email: "",
-        phone: "",
-        department: "",
-        qualification: "",
-        experience: "",
-        status: "Available"
+        name: initialDoctor?.name || "",
+        email: initialDoctor?.email || "",
+        phone: initialDoctor?.phone || "",
+        department: initialDoctor?.department ||"",
+        qualification: initialDoctor?.qualification || "",
+        experience: initialDoctor?.experience || "",
+        status: initialDoctor?.status || "Available"
     });
 
     const handleChange = (event) => {
@@ -22,7 +22,7 @@ const AddDoctorForm = ({ onClose, onAddDoctor }) => {
 
     const handleSubmit = (event) => {
         event.preventDefault();
-        onAddDoctor({
+        onSaveDoctor({
             ...doctor,
             experience: Number(doctor.experience)
         });
@@ -41,7 +41,7 @@ const AddDoctorForm = ({ onClose, onAddDoctor }) => {
     return (
         <div className="doctor-form">
             <div className="doctor-form__header">
-                <h2>Add New Doctor</h2>
+                <h2> {initialDoctor ? "Edit Doctor" : "Add New Doctor" }</h2>
                 <button type="button" onClick={onClose}>x</button>
             </div>
 
@@ -83,7 +83,7 @@ const AddDoctorForm = ({ onClose, onAddDoctor }) => {
                 </div>
                 <div className="doctor-form__actions">
                     <button type="button" onClick={onClose}>Cancel</button>
-                    <button type="submit" onClick={onClose}>Add doctor</button>
+                    <button type="submit" onClick={onClose}>{initialDoctor ? "Update Doctor" : "Add Doctor" }</button>
                 </div>
             </form>
         </div>

@@ -3,7 +3,6 @@ import { Search, Plus, Eye, Pencil, Trash2, Target } from "lucide-react";
 import DoctorsData from "../../data/DoctorsData.json";
 import "./Doctors.css";
 import AddDoctorForm from "../../components/doctors/AddDoctorForm";
-import UpdateDoctorInfo from "../../components/doctors/UpdateDoctorInfo";
 
 const Doctors = () => {
     const [doctors, setDoctors] = useState(() => {
@@ -12,6 +11,7 @@ const Doctors = () => {
     });
 
     const [isFormOpen, setIsFormOpen] = useState(false);
+    const [selectedDoctor, setSelectedDoctor] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
     const [departmentFilter, setDepartmentFilter] = useState("All");
     const [statusFilter, setStatusFilter] = useState("All");
@@ -40,16 +40,28 @@ const Doctors = () => {
         setIsFormOpen(false);
     }
 
-    const updateDoctor = (doctor) => {
-
-        updateDoctorInfo = {
-            [name]: value
+    const handleSaveDoctor = (doctorData) => {
+        if (selectedDoctor) {
+            setDoctors((previousDoctors) =>
+                previousDoctors.map((doctor) =>
+                    doctor.id === selectedDoctor.id
+                        ? { ...doctorData, id: selectedDoctor.id }
+                        : doctor
+                )
+            );
+        } else {
+            setDoctors((previousDoctors) => [
+                ...previousDoctors,
+                {
+                    ...doctorData,
+                    id: Date.now(),
+                },
+            ]);
         }
-        setDoctors((previousDoctors) => [
-            ...previousDoctors,
 
-        ])
-    }
+        setSelectedDoctor(null);
+        setIsFormOpen(false);
+    };
 
     return (
         <div className="doctors-page">
@@ -58,7 +70,7 @@ const Doctors = () => {
                     <h1>Doctor Management</h1>
                     <p>Manage hospital doctors and their information</p>
                 </div>
-                <button className="doctors-page__add-button" onClick={() => setIsFormOpen(true)}>
+                <button className="doctors-page__add-button" onClick={() => { setSelectedDoctor(null); setIsFormOpen(true)}}>
                     <Plus size={20}/>
                     Add Doctor
                 </button>
@@ -69,7 +81,7 @@ const Doctors = () => {
             </div>
             {isFormOpen && (
                 <div className="doctor-form__overlay">
-                    <AddDoctorForm onclose={() => setIsFormOpen(false)} onAddDoctor={handleAddDoctor} />
+                    <AddDoctorForm onclose={() =>  { setIsFormOpen(false); setSelectedDoctor(null)}} onSaveDoctor={handleSaveDoctor} initialDoctor={selectedDoctor} />
                 </div>
             )}
             <div className="doctors-page__content">
@@ -117,14 +129,17 @@ const Doctors = () => {
                                     <td>{doctor.qualification}</td>
                                     <td>{doctor.experience} years</td>
                                     <td>
-                                        <span className={`doctor-status doctor-status--${doctor.status.toLowerCase().replace(" ", "-")}`}>
-                                            {doctor.status}
-                                        </span>
+                                      <span className={`doctor-status doctor-status--${String(
+                                            (doctor.status || "unknown").toLowerCase().replace(/\s+/g, "-")
+                                        )}`}
+                                    >
+                                        {doctor.status || "Unknown"}
+                                    </span>
                                     </td>
                                     <td>
                                         <div className="doctor-actions">
                                             <button title="View Doctor"><Eye size={17} /></button>
-                                            <button title="Edit Doctor"><Pencil size={17} /></button>
+                                            <button title="Edit Doctor" onClick={() => {setSelectedDoctor(doctor); setIsFormOpen(true)}}><Pencil size={17} /></button>
                                             <button title="Delete Doctor"><Trash2 size={17} /></button>
                                         </div>
                                     </td>
